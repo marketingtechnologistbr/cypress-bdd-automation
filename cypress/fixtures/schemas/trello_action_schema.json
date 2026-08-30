@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "idMemberCreator", "type", "date", "data"],
+  "properties": {
+    "id": { "type": "string" },
+    "idMemberCreator": { "type": "string" },
+    "type": { "type": "string" },
+    "date": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["list", "board", "card"],
+      "properties": {
+        "list": {
+          "type": "object",
+          "required": ["id", "name"],
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" }
+          }
+        },
+        "board": {
+          "type": "object",
+          "required": ["id", "name", "shortLink"],
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "shortLink": { "type": "string" }
+          }
+        },
+        "card": {
+          "type": "object",
+          "required": ["id", "name", "idShort", "shortLink"],
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "idShort": { "type": "integer" },
+            "shortLink": { "type": "string" }
+          }
+        }
+      }
+    },
+    "memberCreator": {
+      "type": "object",
+      "required": ["id", "username", "fullName"],
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" }
+      }
+    }
+  }
+}
